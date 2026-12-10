@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Question For Shiuli 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-1: #fff0f5;
+      --bg-2: #ffe4ec;
+      --bg-3: #ffd6e4;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(255, 143, 177, 0.45);
+      --text-main: #4a2033;
+      --text-muted: #8a556d;
+      --pink-primary: #ff4d79;
+      --pink-hover: #ff2e63;
+      --pink-soft: #ffe0ea;
+      --shadow-card: 0 22px 50px rgba(219, 68, 117, 0.18);
+      --shadow-btn: 0 10px 24px rgba(255, 77, 121, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Quicksand", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at 20% 20%, var(--bg-1), var(--bg-2) 50%, var(--bg-3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Floating background hearts */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 4px 8px rgba(255, 77, 121, 0.15));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.4;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(25deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 470px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid var(--card-border);
+      border-radius: 30px;
+      padding: 40px 30px 36px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .illustration {
+      width: 120px;
+      height: 110px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bounceGentle 2.6s ease-in-out infinite;
+    }
+
+    @keyframes bounceGentle {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-8px) scale(1.04);
+      }
+    }
+
+    h1 {
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    /* Cute popup message bubble */
+    .cute-popup-slot {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .cute-popup {
+      display: inline-block;
+      background: #fff;
+      border: 2px solid #ffb3c9;
+      color: #d6285a;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 8px 20px rgba(255, 77, 121, 0.15);
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cute-popup.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 14px 32px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s ease,
+        background-color 0.2s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff5c8a, #ff2e63);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+      z-index: 15;
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 14px 28px rgba(255, 46, 99, 0.42);
+    }
+
+    #noBtn {
+      background: #fff;
+      color: #8a556d;
+      border: 2px solid #f4bfd0;
+      box-shadow: 0 8px 18px rgba(138, 85, 109, 0.16);
+      position: relative;
+      z-index: 25;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #noBtn.floating {
+      position: fixed;
+      left: 0;
+      top: 0;
+      margin: 0;
+      will-change: transform;
+      transition: none;
+    }
+
+    /* Floating toast near the dodged button or screen */
+    .toast-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .floating-note {
+      position: fixed;
+      background: #fff7fa;
+      border: 2px solid #ff9ebb;
+      color: #d6285a;
+      padding: 8px 14px;
+      border-radius: 16px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(214, 40, 90, 0.16);
+      white-space: nowrap;
+      animation: popAndFade 1.8s ease forwards;
+    }
+
+    @keyframes popAndFade {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 6px) scale(0.8);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(-50%, -8px) scale(1.03);
+      }
+      80% {
+        opacity: 1;
+        transform: translate(-50%, -18px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -28px) scale(0.95);
+      }
+    }
+
+    /* Success state */
+    .success-view {
+      display: none;
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .success-view.active {
+      display: block;
+    }
+
+    .ask-view.hidden {
+      display: none;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .date-plan {
+      margin-top: 20px;
+      background: #fff5f8;
+      border: 1.5px dashed #ff9ebb;
+      border-radius: 20px;
+      padding: 18px;
+      text-align: left;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .date-plan h3 {
+      font-family: "Fredoka", sans-serif;
+      color: var(--pink-primary);
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+      text-align: center;
+    }
+
+    .date-plan ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .date-plan li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-hearts" id="bgHearts"></div>
+  <div class="toast-layer" id="toastLayer"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <main class="card">
+    <!-- Question View -->
+    <section class="ask-view" id="askView">
+      <div class="badge">💌 For My Favorite Girl, Shiuli</div>
+
+      <div class="illustration" aria-hidden="true">
+        <svg viewBox="0 0 140 125" width="120" height="108">
+          <!-- Cute glowing heart with eyes & blush -->
+          <defs>
+            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff7aa2" />
+              <stop offset="100%" stop-color="#ff2e63" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M70 112 C70 112 16 78 16 42 C16 23 31 10 48 10 C59 10 66 16 70 23 C74 16 81 10 92 10 C109 10 124 23 124 42 C124 78 70 112 70 112 Z"
+            fill="url(#heartGrad)"
+          />
+          <!-- Sparkles -->
+          <circle cx="24" cy="18" r="3" fill="#ff9ebb" />
+          <circle cx="118" cy="20" r="3.5" fill="#ffb3c9" />
+          <circle cx="126" cy="72" r="2.5" fill="#ff9ebb" />
+          <!-- Eyes -->
+          <circle cx="52" cy="52" r="4.5" fill="#3a1324" />
+          <circle cx="88" cy="52" r="4.5" fill="#3a1324" />
+          <circle cx="50.5" cy="50.2" r="1.5" fill="#ffffff" />
+          <circle cx="86.5" cy="50.2" r="1.5" fill="#ffffff" />
+          <!-- Blush -->
+          <ellipse cx="42" cy="60" rx="6" ry="3.5" fill="#ffb3c9" opacity="0.85" />
+          <ellipse cx="98" cy="60" rx="6" ry="3.5" fill="#ffb3c9" opacity="0.85" />
+          <!-- Smile -->
+          <path
+            d="M62 61 Q70 69 78 61"
+            fill="none"
+            stroke="#3a1324"
+            stroke-width="3.2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <h1 id="headline">Shiuli, will you go on a date with me? 🥺</h1>
+      <p class="subtitle" id="subtext">
+        I promise good food, endless laughs, and stealing a few extra glances at you the whole time.
+      </p>
+
+      <div class="cute-popup-slot">
+        <div class="cute-popup" id="cutePopup"></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="yesBtn" type="button">Yes! 💖</button>
+        <button id="noBtn" type="button">No 🙈</button>
+      </div>
+    </section>
+
+    <!-- Success View -->
+    <section class="success-view" id="successView">
+      <div class="badge">🎉 Best Decision Ever!</div>
+
+      <div class="illustration" aria-hidden="true">
+        <svg viewBox="0 0 140 125" width="120" height="108">
+          <path
+            d="M70 112 C70 112 16 78 16 42 C16 23 31 10 48 10 C59 10 66 16 70 23 C74 16 81 10 92 10 C109 10 124 23 124 42 C124 78 70 112 70 112 Z"
+            fill="#ff3e73"
+          />
+          <!-- Happy closed eyes -->
+          <path d="M45 52 Q52 45 59 52" fill="none" stroke="#3a1324" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M81 52 Q88 45 95 52" fill="none" stroke="#3a1324" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Blush -->
+          <ellipse cx="40" cy="60" rx="6.5" ry="3.8" fill="#ffb3c9" opacity="0.9" />
+          <ellipse cx="100" cy="60" rx="6.5" ry="3.8" fill="#ffb3c9" opacity="0.9" />
+          <!-- Big happy smile -->
+          <path d="M58 60 Q70 74 82 60 Z" fill="#3a1324" />
+        </svg>
+      </div>
+
+      <h1>Yay!! It's a Date, Shiuli! 🥰💕</h1>
+      <p class="subtitle">
+        You just made my whole week, Shiuli! Get ready to look extra gorgeous because I'm planning everything for us.
+      </p>
+
+      <div class="date-plan">
+        <h3>✨ Our Little Date Checklist</h3>
+        <ul>
+          <li>🍕 <span>Your favorite food &amp; cozy vibes</span></li>
+          <li>🍦 <span>Sweet dessert (my treat, obviously)</span></li>
+          <li>📸 <span>Cute photos &amp; lots of hugs</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Customize her name & cute messages here ---
+    const HER_NICKNAME = "Shiuli";
+
+    const CUTE_MESSAGES = [
+      `Wait ${HER_NICKNAME}, are you sure? 🥺`,
+      `Nice try, ${HER_NICKNAME}! That button is shy 🙈`,
+      "Oops, it slipped away! 🤭",
+      `Pretty please, ${HER_NICKNAME}, with a strawberry on top? 🍓`,
+      "Wrong button, look at the pretty pink one! 💖",
+      "My heart says try clicking Yes instead 💓",
+      "Think about free dessert first! 🍦✨",
+      "You can't catch the No button! 😜",
+      `Error 404: 'No' is not allowed for ${HER_NICKNAME} today 💌`,
+      `Okay ${HER_NICKNAME}, now you're just teasing me 😆💕`
+    ];
+
+    const NO_BUTTON_LABELS = [
+      "No 🙈",
+      "Are u sure?",
+      "Really?? 🥺",
+      "Stop chasing me!",
+      "Catch me first 😜",
+      "Still no? 😢",
+      "Give up 😆",
+      "Click Yes 💕"
+    ];
+
+    const askView = document.getElementById("askView");
+    const successView = document.getElementById("successView");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const cutePopup = document.getElementById("cutePopup");
+    const toastLayer = document.getElementById("toastLayer");
+    const bgHearts = document.getElementById("bgHearts");
+
+    let dodgeCount = 0;
+    let isFloating = false;
+    let floatFrameId = null;
+    let lastDodgeTime = 0;
+
+    // Continuous floating physics state
+    const floatState = {
+      x: 0,
+      y: 0,
+      vx: 1.8,
+      vy: 1.35,
+      phase: 0
+    };
+
+    // Populate floating background hearts
+    (function createBackgroundHearts() {
+      const icons = ["💖", "💕", "💗", "🌸", "✨"];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement("span");
+        span.className = "bg-heart";
+        span.textContent = icons[i % icons.length];
+        span.style.left = `${Math.random() * 100}%`;
+        span.style.fontSize = `${14 + Math.random() * 20}px`;
+        span.style.animationDuration = `${7 + Math.random() * 8}s`;
+        span.style.animationDelay = `${Math.random() * 6}s`;
+        bgHearts.appendChild(span);
+      }
+    })();
+
+    function showCutePopup(message) {
+      cutePopup.classList.remove("show");
+      // Trigger reflow so animation replays cleanly
+      void cutePopup.offsetWidth;
+      cutePopup.textContent = message;
+      cutePopup.classList.add("show");
+    }
+
+    function spawnFloatingNote(x, y, message) {
+      const note = document.createElement("div");
+      note.className = "floating-note";
+      note.textContent = message;
+
+      const clampedX = Math.max(110, Math.min(window.innerWidth - 110, x));
+      const clampedY = Math.max(50, Math.min(window.innerHeight - 50, y - 18));
+
+      note.style.left = `${clampedX}px`;
+      note.style.top = `${clampedY}px`;
+      toastLayer.appendChild(note);
+
+      setTimeout(() => note.remove(), 1800);
+    }
+
+    function startContinuousFloating() {
+      if (isFloating) return;
+      const rect = noBtn.getBoundingClientRect();
+      floatState.x = rect.left;
+      floatState.y = rect.top;
+
+      // Pick a gentle, slow diagonal initial drift
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.85;
+      floatState.vx = Math.cos(angle) * speed;
+      floatState.vy = Math.sin(angle) * speed;
+
+      noBtn.classList.add("floating");
+      noBtn.style.transform = `translate3d(${floatState.x}px, ${floatState.y}px, 0)`;
+      isFloating = true;
+
+      let lastTime = performance.now();
+
+      function tick(now) {
+        if (!isFloating) return;
+
+        // Normalize speed across 60Hz, 120Hz (ProMotion), and 144Hz screens
+        const dt = Math.min((now - lastTime) / 16.67, 2.5);
+        lastTime = now;
+
+        const padding = 18;
+        const btnW = noBtn.offsetWidth || 120;
+        const btnH = noBtn.offsetHeight || 52;
+        const maxX = Math.max(padding, window.innerWidth - btnW - padding);
+        const maxY = Math.max(padding, window.innerHeight - btnH - padding);
+
+        floatState.phase += 0.022 * dt;
+        floatState.x += floatState.vx * dt;
+        floatState.y += (floatState.vy + Math.sin(floatState.phase) * 0.22) * dt;
+
+        // Softly bounce off viewport edges
+        if (floatState.x <= padding) {
+          floatState.x = padding;
+          floatState.vx = Math.abs(floatState.vx);
+        } else if (floatState.x >= maxX) {
+          floatState.x = maxX;
+          floatState.vx = -Math.abs(floatState.vx);
+        }
+
+        if (floatState.y <= padding) {
+          floatState.y = padding;
+          floatState.vy = Math.abs(floatState.vy);
+        } else if (floatState.y >= maxY) {
+          floatState.y = maxY;
+          floatState.vy = -Math.abs(floatState.vy);
+        }
+
+        // Gently damp burst speed back to steady slow cruise speed
+        const speedNow = Math.hypot(floatState.vx, floatState.vy);
+        const cruiseSpeed = 0.85 + Math.min(dodgeCount * 0.05, 0.55);
+        if (speedNow > cruiseSpeed) {
+          const damp = Math.pow(0.94, dt);
+          floatState.vx *= damp;
+          floatState.vy *= damp;
+        }
+
+        const tilt = Math.sin(floatState.phase * 0.7) * 2.5;
+        noBtn.style.transform = `translate3d(${floatState.x}px, ${floatState.y}px, 0) rotate(${tilt}deg)`;
+
+        floatFrameId = requestAnimationFrame(tick);
+      }
+
+      floatFrameId = requestAnimationFrame(tick);
+    }
+
+    function moveNoButton(pointerEvent, showMessage = true) {
+      const now = performance.now();
+      startContinuousFloating();
+
+      const rect = noBtn.getBoundingClientRect();
+      const oldCenterX = rect.left + rect.width / 2;
+      const oldCenterY = rect.top + rect.height / 2;
+
+      if (showMessage && now - lastDodgeTime > 320) {
+        lastDodgeTime = now;
+        const msg = CUTE_MESSAGES[dodgeCount % CUTE_MESSAGES.length];
+        showCutePopup(msg);
+        spawnFloatingNote(oldCenterX, oldCenterY, msg);
+
+        noBtn.textContent = NO_BUTTON_LABELS[Math.min(dodgeCount + 1, NO_BUTTON_LABELS.length - 1)];
+        const yesScale = Math.min(1 + (dodgeCount + 1) * 0.06, 1.45);
+        yesBtn.style.transform = `scale(${yesScale})`;
+        dodgeCount++;
+      }
+
+      const padding = 22;
+      const btnW = noBtn.offsetWidth || 120;
+      const btnH = noBtn.offsetHeight || 52;
+      const maxX = Math.max(padding, window.innerWidth - btnW - padding);
+      const maxY = Math.max(padding, window.innerHeight - btnH - padding);
+
+      // Jump to a spot away from the pointer and keep drifting in a new direction
+      const avoidX = pointerEvent?.clientX ?? oldCenterX;
+      const avoidY = pointerEvent?.clientY ?? oldCenterY;
+
+      let nextX = floatState.x;
+      let nextY = floatState.y;
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const candX = padding + Math.random() * (maxX - padding);
+        const candY = padding + Math.random() * (maxY - padding);
+        const dist = Math.hypot(candX + btnW / 2 - avoidX, candY + btnH / 2 - avoidY);
+        nextX = candX;
+        nextY = candY;
+        if (dist > 160) break;
+      }
+
+      floatState.x = nextX;
+      floatState.y = nextY;
+
+      // Boost velocity away from cursor so it keeps gliding slowly
+      const awayAngle = Math.atan2(nextY + btnH / 2 - avoidY, nextX + btnW / 2 - avoidX) + (Math.random() - 0.5) * 0.8;
+      const burstSpeed = 2.2 + Math.min(dodgeCount * 0.08, 0.9);
+      floatState.vx = Math.cos(awayAngle) * burstSpeed;
+      floatState.vy = Math.sin(awayAngle) * burstSpeed;
+    }
+
+    // Start floating continuously shortly after load so the button is always drifting
+    setTimeout(() => {
+      if (!askView.classList.contains("hidden")) {
+        startContinuousFloating();
+      }
+    }, 1000);
+
+    // Dodge if cursor gets too close while it's floating
+    document.addEventListener("mousemove", (e) => {
+      if (!isFloating || askView.classList.contains("hidden")) return;
+      const rect = noBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const dist = Math.hypot(e.clientX - centerX, e.clientY - centerY);
+      if (dist < 78) {
+        moveNoButton(e, true);
+      }
+    });
+
+    // Dodge on hover (desktop), touchstart (mobile), and click (fallback)
+    noBtn.addEventListener("mouseenter", (e) => moveNoButton(e, true));
+    noBtn.addEventListener(
+      "touchstart",
+      (e) => {
+        e.preventDefault();
+        moveNoButton(e.touches[0], true);
+      },
+      { passive: false }
+    );
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton(e, true);
+    });
+
+    // Keep No button inside viewport if window resizes
+    window.addEventListener("resize", () => {
+      if (!isFloating) return;
+      const btnW = noBtn.offsetWidth || 120;
+      const btnH = noBtn.offsetHeight || 52;
+      const maxX = Math.max(18, window.innerWidth - btnW - 18);
+      const maxY = Math.max(18, window.innerHeight - btnH - 18);
+      floatState.x = Math.max(18, Math.min(floatState.x, maxX));
+      floatState.y = Math.max(18, Math.min(floatState.y, maxY));
+    });
+
+    // Yes button celebration
+    yesBtn.addEventListener("click", () => {
+      isFloating = false;
+      if (floatFrameId) cancelAnimationFrame(floatFrameId);
+      noBtn.style.display = "none";
+      askView.classList.add("hidden");
+      successView.classList.add("active");
+      launchConfetti();
+    });
+
+    // Lightweight confetti celebration
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#ff4d79", "#ff85a2", "#ffd166", "#ff9ebb", "#c77dff", "#72efdd"];
+      const particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 7 + Math.random() * 6,
+        h: 5 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.vy += 0.04;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 210) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
